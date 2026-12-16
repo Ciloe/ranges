@@ -13,6 +13,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - PHPStan upgraded from 1.12 to 2.x, and the analysis level raised from 9 to 10 (the maximum)
 - `BigIntRange` bounds, step and lengths are now typed as `numeric-string` for static analysis
 - `RangeInterface::length()` is documented as returning `int|numeric-string|null` (it was wrongly documented as returning a bound value)
+- `thecodingmachine/safe` bumped to 3.5
+- Dev dependencies upgraded: PHPUnit 11 → 12, PHP_CodeSniffer 3 → 4, Easy Coding Standard 12 → 13 (`ecs.php` migrated to the `ECSConfig::configure()` fluent API). PHPUnit 13 is not used yet, as it requires PHP 8.4
 
 ### Fixed
 - The CI did not declare the `bcmath` extension required by `BigIntRange`

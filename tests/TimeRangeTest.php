@@ -975,7 +975,7 @@ class TimeRangeTest extends TestCase
             ']'
         );
 
-        $mockRange = $this->createMock(RangeInterface::class);
+        $mockRange = $this->createStub(RangeInterface::class);
 
         $this->expectException(InvalidArgumentException::class);
         $timeRange->overlap($mockRange);
@@ -991,7 +991,7 @@ class TimeRangeTest extends TestCase
             ']'
         );
 
-        $mockRange = $this->createMock(RangeInterface::class);
+        $mockRange = $this->createStub(RangeInterface::class);
 
         $this->expectException(InvalidArgumentException::class);
         $timeRange->union($mockRange);
@@ -1007,7 +1007,7 @@ class TimeRangeTest extends TestCase
             ']'
         );
 
-        $mockRange = $this->createMock(RangeInterface::class);
+        $mockRange = $this->createStub(RangeInterface::class);
 
         $this->expectException(InvalidArgumentException::class);
         $timeRange->intersection($mockRange);
@@ -1023,7 +1023,7 @@ class TimeRangeTest extends TestCase
             ']'
         );
 
-        $mockRange = $this->createMock(RangeInterface::class);
+        $mockRange = $this->createStub(RangeInterface::class);
 
         $this->expectException(InvalidArgumentException::class);
         $timeRange->equals($mockRange);

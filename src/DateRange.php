@@ -57,7 +57,7 @@ readonly class DateRange implements RangeInterface
             throw new InvalidArgumentException('Invalid range format');
         }
 
-        list(, $lowerBound, $lowerStr, $upperStr, $upperBound) = $matches;
+        [, $lowerBound, $lowerStr, $upperStr, $upperBound] = $matches;
 
         try {
             $lower = ($lowerStr === 'null' || $lowerStr === '') ? null : new DateTimeImmutable($lowerStr);
