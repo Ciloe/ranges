@@ -693,27 +693,9 @@ readonly class TimeRange implements RangeInterface
         $rangeLower = $range->getLowerBoundValue();
         $rangeUpper = $range->getUpperBoundValue();
 
-        if (
-            ($thisLower === null && $rangeLower !== null) ||
-            ($thisLower !== null && $rangeLower === null)
-        ) {
-            return false;
-        }
-        if ($thisLower !== null && $rangeLower !== null && $this->compareTimeOnly($thisLower, $rangeLower) !== 0) {
-            return false;
-        }
-
-        if (
-            ($thisUpper === null && $rangeUpper !== null) ||
-            ($thisUpper !== null && $rangeUpper === null)
-        ) {
-            return false;
-        }
-        if ($thisUpper !== null && $rangeUpper !== null && $this->compareTimeOnly($thisUpper, $rangeUpper) !== 0) {
-            return false;
-        }
-
-        return $this->isSameStepUnit($range);
+        return $this->compareTimeOnly($thisLower, $rangeLower) === 0 &&
+            $this->compareTimeOnly($thisUpper, $rangeUpper) === 0 &&
+            $this->isSameStepUnit($range);
     }
 
     /**
@@ -899,25 +881,18 @@ readonly class TimeRange implements RangeInterface
 
     private function compareTimeOnly(?DateTimeInterface $time1, ?DateTimeInterface $time2): int
     {
-        if ($time2 === null && $time1 !== null) {
-            return 1;
+        if ($time1 === null || $time2 === null) {
+            // A null (infinite) bound sorts before any value; two null bounds are equal.
+            return ($time1 === null ? 0 : 1) <=> ($time2 === null ? 0 : 1);
         }
 
-        if ($time1 === null && $time2 !== null) {
-            return -1;
-        }
+        return $this->secondsOfDay($time1) <=> $this->secondsOfDay($time2);
+    }
 
-        if ($time1 === null && $time2 === null) {
-            return 0;
-        }
-
-        $time1Seconds = (int) $time1?->format('H') * 3600 +
-            (int) $time1?->format('i') * 60 +
-            (int) $time1?->format('s');
-        $time2Seconds = (int) $time2?->format('H') * 3600 +
-            (int) $time2?->format('i') * 60 +
-            (int) $time2?->format('s');
-
-        return $time1Seconds <=> $time2Seconds;
+    private function secondsOfDay(DateTimeInterface $time): int
+    {
+        return (int) $time->format('H') * 3600 +
+            (int) $time->format('i') * 60 +
+            (int) $time->format('s');
     }
 }

@@ -1,5 +1,8 @@
 parameters:
-    level: 9
+    level: 10
     paths:
         - src
     tmpDir: var/cache/phpstan
+    # Public methods take `mixed` (imposed by RangeInterface) and document the expected
+    # type in PHPDoc; the runtime checks that validate it must not be reported as redundant.
+    treatPhpDocTypesAsCertain: false
