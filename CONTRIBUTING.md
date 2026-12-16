@@ -71,10 +71,10 @@ Your pull request will be reviewed by the maintainers, who may request changes o
 
 ## Continuous Integration
 
-The project uses GitHub Actions for continuous integration. When you submit a pull request, the following checks will run automatically on every supported PHP version (8.3 and 8.4):
+The project uses GitHub Actions for continuous integration. When you submit a pull request, the following checks will run automatically on every supported PHP version (8.3, 8.4, 8.5 and 8.6):
 
 - Validation of composer.json
-- Static analysis with PHPStan
+- Static analysis with PHPStan (level 10, the maximum)
 - Code style checks with PHP_CodeSniffer and Easy Coding Standard
 - Tests with PHPUnit
 

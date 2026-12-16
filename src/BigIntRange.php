@@ -17,12 +17,27 @@ use Override;
  */
 readonly class BigIntRange implements RangeInterface
 {
+    /**
+     * @var numeric-string|null
+     */
+    public ?string $lower;
+
+    /**
+     * @var numeric-string|null
+     */
+    public ?string $upper;
+
+    /**
+     * @var numeric-string
+     */
+    public string $step;
+
     public function __construct(
-        public ?string $lower = null,
-        public ?string $upper = null,
+        ?string $lower = null,
+        ?string $upper = null,
         public string $lowerBound = '(',
         public string $upperBound = ')',
-        public string $step = '1',
+        string $step = '1',
     ) {
         if ($lower !== null && ! is_numeric($lower)) {
             throw new InvalidArgumentException('Lower bound must be a valid numeric string');
@@ -36,6 +51,10 @@ readonly class BigIntRange implements RangeInterface
         if (bccomp($step, '0') <= 0) {
             throw new InvalidArgumentException('Step must be positive');
         }
+
+        $this->lower = $lower;
+        $this->upper = $upper;
+        $this->step = $step;
     }
 
     #[Override]
@@ -92,6 +111,9 @@ readonly class BigIntRange implements RangeInterface
         return bccomp($lowerValue, $upperValue) <= 0;
     }
 
+    /**
+     * @return numeric-string|null
+     */
     #[Override]
     public function getLowerBoundValue(): ?string
     {
@@ -102,6 +124,9 @@ readonly class BigIntRange implements RangeInterface
         return $this->lowerBound === '[' ? $this->lower : bcadd($this->lower, $this->getStep());
     }
 
+    /**
+     * @return numeric-string|null
+     */
     #[Override]
     public function getUpperBoundValue(): ?string
     {
@@ -171,11 +196,9 @@ readonly class BigIntRange implements RangeInterface
         }
 
         if ($a1 === null) {
-            // @phpstan-ignore-next-line
             return bccomp($a2, $b1) >= 0;
         }
         if ($a2 === null) {
-            // @phpstan-ignore-next-line
             return bccomp($b2, $a1) >= 0;
         }
         if ($b1 === null) {
@@ -188,6 +211,9 @@ readonly class BigIntRange implements RangeInterface
         return bccomp($a2, $b1) >= 0 && bccomp($b2, $a1) >= 0;
     }
 
+    /**
+     * @return numeric-string|null
+     */
     #[Override]
     public function length(): ?string
     {
@@ -470,24 +496,21 @@ readonly class BigIntRange implements RangeInterface
             return [];
         }
 
-        $estimatedSize = min(1000000, (int) bcadd(bcdiv(bcsub($upper, $lower), $this->getStep(), 0), '1'));
         $series = [];
-        $series = array_pad($series, $estimatedSize, null);
 
         try {
-            $count = 0;
             $current = $lower;
 
             while (bccomp($current, $upper) <= 0) {
-                $series[$count++] = $current;
+                $series[] = $current;
                 $current = bcadd($current, $this->getStep());
 
-                if ($count > 1000000) {
+                if (count($series) > 1000000) {
                     throw new CantGenerateSeriesBecauseTheArrayIsTooLarge();
                 }
             }
 
-            return array_slice($series, 0, $count);
+            return $series;
         } catch (Exception $e) {
             throw new CantGenerateSeriesBecauseTheArrayIsTooLarge($e);
         }
@@ -748,16 +771,31 @@ readonly class BigIntRange implements RangeInterface
             $newUpper,
             $lowerBound,
             $upperBound,
-            bcmul($this->getStep(), str_replace('-', '', $factor))
+            $this->absolute(bcmul($this->getStep(), $factor))
         );
     }
 
+    /**
+     * @return numeric-string
+     */
     #[Override]
     public function getStep(): string
     {
         return $this->step;
     }
 
+    /**
+     * @param numeric-string $value
+     * @return numeric-string
+     */
+    private function absolute(string $value): string
+    {
+        return bccomp($value, '0') < 0 ? bcmul($value, '-1') : $value;
+    }
+
+    /**
+     * @phpstan-assert numeric-string $amount
+     */
     private function validateAmount(mixed $amount): void
     {
         if (! is_numeric($amount) || ! is_string($amount)) {

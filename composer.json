@@ -8,9 +8,9 @@
         "thecodingmachine/safe": "^3.4"
     },
     "require-dev": {
-        "phpstan/phpstan": "^1.10",
+        "phpstan/phpstan": "^2.1",
         "phpunit/phpunit": "^11.5",
-        "squizlabs/php_codesniffer": "^3.7",
+        "squizlabs/php_codesniffer": "^3.13.6",
         "symplify/easy-coding-standard": "^12.0"
     },
     "license": "GPL-3.0-or-later",

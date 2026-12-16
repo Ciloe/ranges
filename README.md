@@ -4,7 +4,7 @@ This library provides classes for working with ranges of values.
 
 ## Requirements
 
-- PHP 8.3 or higher
+- PHP 8.3 or higher (tested on 8.3, 8.4, 8.5 and 8.6)
 - The BCMath extension (`ext-bcmath`), used by `BigIntRange`
 
 ## Installation

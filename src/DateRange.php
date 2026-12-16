@@ -727,27 +727,10 @@ readonly class DateRange implements RangeInterface
         $rangeLower = $range->getLowerBoundValue();
         $rangeUpper = $range->getUpperBoundValue();
 
-        if (
-            ($thisLower === null && $rangeLower !== null) ||
-            ($thisLower !== null && $rangeLower === null)
-        ) {
-            return false;
-        }
-        if ($thisLower !== null && $rangeLower !== null && $thisLower != $rangeLower) {
-            return false;
-        }
-
-        if (
-            ($thisUpper === null && $rangeUpper !== null) ||
-            ($thisUpper !== null && $rangeUpper === null)
-        ) {
-            return false;
-        }
-        if ($thisUpper !== null && $rangeUpper !== null && $thisUpper != $rangeUpper) {
-            return false;
-        }
-
-        return $this->isSameStepUnit($range);
+        // Loose comparison: DateTimeImmutable instances are equal when they hold the same moment.
+        return $thisLower == $rangeLower &&
+            $thisUpper == $rangeUpper &&
+            $this->isSameStepUnit($range);
     }
 
     /**

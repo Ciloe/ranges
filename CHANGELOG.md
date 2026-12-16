@@ -4,6 +4,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] - 2026-12-16
+
+### Added
+- PHP 8.6 support: it is now tested in the CI matrix (8.3 to 8.6)
+
+### Changed
+- PHPStan upgraded from 1.12 to 2.x, and the analysis level raised from 9 to 10 (the maximum)
+- `BigIntRange` bounds, step and lengths are now typed as `numeric-string` for static analysis
+- `RangeInterface::length()` is documented as returning `int|numeric-string|null` (it was wrongly documented as returning a bound value)
+
+### Fixed
+- The CI did not declare the `bcmath` extension required by `BigIntRange`
+- `squizlabs/php_codesniffer` dev dependency bumped to 3.13.6 (CVE-2026-67434)
+- GitHub Actions bumped to `actions/checkout@v7` and `actions/cache@v6`
+- `CONTRIBUTING.md` listed outdated PHP versions for the CI (8.3 and 8.4)
+
 ## [1.1.0] - 2026-09-03
 
 ### Added

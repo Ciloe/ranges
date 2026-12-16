@@ -80,7 +80,7 @@ interface RangeInterface
     /**
      * Calculates the length of the range.
      *
-     * @return T|null The length of the range, or null if unbounded
+     * @return int|numeric-string|null The number of values in the range, or null if unbounded
      */
     public function length();
 
